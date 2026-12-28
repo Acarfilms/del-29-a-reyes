@@ -15,13 +15,28 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <main>
+  <main id="bienvenida" hidden>
+    <div id="papeles" aria-hidden="true"></div>
+    <h1>Hola, Bego.</h1>
+    <video id="video" controls playsinline preload="metadata" hidden></video>
+    <p id="hueco-video" hidden>Aquí irá tu vídeo</p>
+    <div class="carta-texto">
+      <p>Mi amor, esto lo he hecho para ti. Son nueve tarjetas, una por cada día desde el 29 de diciembre hasta Reyes.</p>
+      <p>Cada día podrás abrir una. Dentro hay un vale, y lo que ponga, lo cumplo.</p>
+      <p>Si alguno no te convence, tienes tres comodines para cambiarlo por otro. Guárdalos bien.</p>
+      <p>Te quiero.<br>Ángel</p>
+    </div>
+    <button id="empezar" class="boton principal">Ver mis tarjetas</button>
+  </main>
+
+  <main id="calendario" hidden>
     <header>
       <h1>Del 29 a Reyes</h1>
       <p>Una tarjeta para cada día.</p>
       <p id="contador"></p>
     </header>
     <ul id="lista"></ul>
+    <footer><button id="ver-bienvenida">Ver la bienvenida</button></footer>
     <footer id="prueba" hidden>
       <p>Modo prueba: se abren todas.</p>
       <button id="reiniciar">Volver a empezar</button>

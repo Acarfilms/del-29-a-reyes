@@ -27,6 +27,16 @@ h1 { font-size: clamp(38px, 11.5vw, 52px); line-height: 1.02; letter-spacing: -.
 header p { margin-top: 8px; font-size: 19px; color: var(--suave); }
 #contador { font-size: 15px; font-weight: 600; color: var(--texto); }
 
+#bienvenida { min-height: 100dvh; display: flex; flex-direction: column; gap: 24px; padding-left: 24px; padding-right: 24px; }
+#papeles { display: grid; grid-template-columns: repeat(9, 1fr); height: 96px; border-radius: 24px; overflow: hidden; }
+#video, #hueco-video { width: 100%; border-radius: 24px; background: var(--pildora); }
+#video { max-height: 72dvh; background: #000; }
+#hueco-video { height: 200px; display: grid; place-items: center; color: var(--suave); }
+.carta-texto { font-size: 20px; line-height: 1.42; }
+.carta-texto p + p { margin-top: 14px; }
+.carta-texto p:last-child { font-weight: 600; }
+#empezar { width: 100%; flex: none; margin-top: auto; }
+
 #lista { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 #lista li:last-child { grid-column: 1 / -1; }
 

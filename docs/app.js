@@ -1,7 +1,8 @@
-import { BLOQUEAR_POR_FECHA, COMODINES_DISPONIBLES, TARJETAS, COMODINES } from './tarjetas.js';
+import { BLOQUEAR_POR_FECHA, VIDEO, COMODINES_DISPONIBLES, TARJETAS, COMODINES } from './tarjetas.js';
 
 const CLAVE = 'del-29-a-reyes';
 const TOTAL_COMODINES = Math.min(COMODINES_DISPONIBLES, COMODINES.length);
+const PRUEBA = !BLOQUEAR_POR_FECHA || new URLSearchParams(location.search).has('prueba');
 const $ = (s) => document.querySelector(s);
 
 // Cada papel es un azulejo SVG que se repite: [ancho, alto, dibujo]
@@ -26,10 +27,11 @@ function papel({ papel, tinta }) {
 const aFecha = (iso) => new Date(`${iso}T00:00:00`);
 const dia = (iso) => aFecha(iso).getDate();
 const formato = (iso, opciones) => aFecha(iso).toLocaleDateString('es-ES', opciones);
-const disponible = (t) => !BLOQUEAR_POR_FECHA || Date.now() >= aFecha(t.fecha).getTime();
+const disponible = (t) => PRUEBA || Date.now() >= aFecha(t.fecha).getTime();
 
-// Estado: { abiertas: [fecha], cambios: { fecha: índice del comodín } }
-let estado = { abiertas: [], cambios: {} };
+// Estado: { visto: ya pasó la bienvenida, abiertas: [fecha], cambios: { fecha: índice del comodín } }
+const estadoInicial = () => ({ visto: false, abiertas: [], cambios: {} });
+let estado = estadoInicial();
 try {
   const guardado = JSON.parse(localStorage.getItem(CLAVE));
   if (guardado) estado = { ...estado, ...guardado };
@@ -160,12 +162,35 @@ dialogo.addEventListener('close', () => {
   document.querySelector(`[data-fecha="${actual.fecha}"]`)?.focus({ preventScroll: true });
 });
 
-$('#prueba').hidden = BLOQUEAR_POR_FECHA;
+// Bienvenida: sale la primera vez y se puede volver a ver desde la lista.
+function mostrarBienvenida(ver) {
+  $('#bienvenida').hidden = !ver;
+  $('#calendario').hidden = ver;
+  if (!ver) $('#video').pause();
+  scrollTo({ top: 0 });
+}
+$('#papeles').append(...TARJETAS.map((t) => {
+  const i = document.createElement('i');
+  i.style.background = `${papel(t)} center, ${t.fondo}`;
+  return i;
+}));
+if (VIDEO) $('#video').src = VIDEO;
+$('#video').hidden = !VIDEO;
+$('#hueco-video').hidden = Boolean(VIDEO) || !PRUEBA;
+$('#empezar').addEventListener('click', () => {
+  estado.visto = true;
+  guardar();
+  mostrarBienvenida(false);
+});
+$('#ver-bienvenida').addEventListener('click', () => mostrarBienvenida(true));
+mostrarBienvenida(!estado.visto);
+
+$('#prueba').hidden = !PRUEBA;
 $('#reiniciar').addEventListener('click', () => {
-  estado = { abiertas: [], cambios: {} };
+  estado = estadoInicial();
   guardar();
   pintarLista();
-  scrollTo({ top: 0 });
+  mostrarBienvenida(true);
 });
 
 // Si la app se queda abierta de un día para otro, se actualiza al volver.

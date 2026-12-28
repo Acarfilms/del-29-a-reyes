@@ -1,7 +1,10 @@
 // Todo lo que se personaliza está en este archivo.
 
-// false = modo prueba, se abren todas. true = cada tarjeta se abre a partir de su día.
-export const BLOQUEAR_POR_FECHA = false;
+// true = cada tarjeta se abre a partir de su día. Añadiendo ?prueba a la dirección se abren todas.
+export const BLOQUEAR_POR_FECHA = true;
+
+// Vídeo de la bienvenida: el nombre del archivo dentro de docs/, por ejemplo 'video.mp4'. Vacío = sin vídeo.
+export const VIDEO = '';
 
 // Cuántas veces se puede cambiar una tarjeta por otra de la lista COMODINES.
 export const COMODINES_DISPONIBLES = 3;
