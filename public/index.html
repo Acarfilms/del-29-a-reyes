@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Del 29 a Reyes</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Del 29 a Reyes">
+  <link rel="icon" href="icono.png">
+  <link rel="apple-touch-icon" href="icono.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Del 29 a Reyes</h1>
+      <p>Una tarjeta para cada día.</p>
+      <p id="contador"></p>
+    </header>
+    <ul id="lista"></ul>
+    <footer id="prueba" hidden>
+      <p>Modo prueba: se abren todas.</p>
+      <button id="reiniciar">Volver a empezar</button>
+    </footer>
+  </main>
+
+  <p id="aviso" role="status"></p>
+
+  <dialog id="dialogo" aria-labelledby="vale-titulo">
+    <div class="escena">
+      <div id="carta">
+        <div class="cara frente" aria-hidden="true"><span id="frente-numero" class="numero"></span></div>
+        <div class="cara vale">
+          <div class="franja"></div>
+          <div class="cuerpo">
+            <p id="vale-tipo"></p>
+            <h2 id="vale-titulo"></h2>
+            <p id="vale-texto"></p>
+          </div>
+          <p id="vale-fecha"></p>
+        </div>
+      </div>
+    </div>
+    <div class="acciones">
+      <p id="nota" aria-live="polite"></p>
+      <button id="comodin" class="boton"></button>
+      <button id="cerrar" class="boton principal">Guardar</button>
+    </div>
+  </dialog>
+</body>
+</html>

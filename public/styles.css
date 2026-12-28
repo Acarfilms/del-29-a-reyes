@@ -1,0 +1,100 @@
+:root {
+  color-scheme: light dark;
+  --lienzo: #f5f5f7;
+  --texto: #1d1d1f;
+  --suave: #6e6e73;
+  --vale: #fff;
+  --pildora: #e8e8ed;
+  --giro: cubic-bezier(.3, .9, .3, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Roboto, "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --lienzo: #000; --texto: #f5f5f7; --suave: #a1a1a6; --vale: #1c1c1e; --pildora: #2c2c2e; }
+}
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body { background: var(--lienzo); color: var(--texto); }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #0a84ff; outline-offset: 3px; }
+
+main {
+  max-width: 480px; margin: auto;
+  padding: calc(env(safe-area-inset-top) + 36px) 16px calc(env(safe-area-inset-bottom) + 32px);
+}
+header { padding: 0 4px 24px; }
+h1 { font-size: clamp(38px, 11.5vw, 52px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+header p { margin-top: 8px; font-size: 19px; color: var(--suave); }
+#contador { font-size: 15px; font-weight: 600; color: var(--texto); }
+
+#lista { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#lista li:last-child { grid-column: 1 / -1; }
+
+/* Tarjeta envuelta: el número va en una etiqueta lisa sobre el papel */
+.tarjeta, .frente { background: var(--papel) center, var(--fondo); color: var(--tinta); }
+.tarjeta {
+  position: relative; width: 100%; height: 184px; padding: 0; border-radius: 24px; overflow: hidden;
+  display: block; text-align: left; transition: transform .25s var(--giro);
+}
+.tarjeta:active { transform: scale(.965); }
+.tarjeta .numero {
+  position: absolute; left: 0; bottom: 0; width: 100%; padding: 12px 16px 34px; background: var(--fondo);
+  font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums;
+}
+.tarjeta .pie { position: absolute; left: 17px; right: 14px; bottom: 15px; font-size: 15px; line-height: 1.2; font-weight: 500; }
+.pie::first-letter, #vale-fecha::first-letter { text-transform: uppercase; }
+
+/* Ya abierta: el papel se retira y queda el vale */
+.tarjeta.abierta { background: var(--vale); color: var(--texto); }
+.tarjeta.abierta::before { content: ""; position: absolute; inset: 0 0 auto; height: 22px; background: var(--papel) center, var(--fondo); }
+.abierta .numero { background: none; bottom: auto; top: 34px; padding: 0 16px; font-size: 30px; letter-spacing: -.03em; color: var(--suave); }
+.abierta .pie { font-size: 19px; font-weight: 600; letter-spacing: -.015em; }
+.tarjeta.bloqueada { filter: saturate(.45) opacity(.6); }
+.tarjeta.no { animation: no .4s; }
+@keyframes no { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+footer { margin-top: 28px; text-align: center; font-size: 15px; color: var(--suave); }
+footer button { margin-top: 10px; min-height: 44px; padding: 0 20px; border-radius: 22px; background: var(--pildora); color: var(--texto); font-weight: 500; }
+
+#aviso {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); width: max-content; max-width: calc(100% - 32px);
+  padding: 13px 20px; border-radius: 24px; background: var(--texto); color: var(--lienzo); font-size: 15px; font-weight: 500;
+  transform: translate(-50%, 90px); opacity: 0; transition: .35s var(--giro); pointer-events: none;
+}
+#aviso.visible { transform: translate(-50%, 0); opacity: 1; }
+
+dialog { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: none; color: var(--texto); overflow: auto; }
+dialog[open] {
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 24px;
+  padding: calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 20px);
+}
+dialog::backdrop { background: color-mix(in srgb, var(--lienzo) 72%, transparent); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); }
+body:has(dialog[open]) { overflow: hidden; }
+
+.escena { width: min(100%, 330px, 52dvh); aspect-ratio: 3 / 4; flex: none; perspective: 1400px; animation: entra .5s var(--giro); }
+@keyframes entra { from { transform: scale(.8) translateY(40px); opacity: 0; } }
+#carta { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s var(--giro); }
+#carta.girada { transform: rotateY(180deg); }
+#carta.sin-giro { transition: none; }
+.cara {
+  position: absolute; inset: 0; border-radius: 32px; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: 0 24px 60px rgb(0 0 0 / .22);
+}
+.frente .numero {
+  position: absolute; inset: auto 0 0; padding: 18px 28px 24px; background: var(--fondo);
+  font-size: 132px; line-height: 1; font-weight: 700; letter-spacing: -.05em;
+}
+.vale { transform: rotateY(180deg); background: var(--vale); display: flex; flex-direction: column; }
+.franja { height: 20%; flex: none; background: var(--papel) center, var(--fondo); }
+.cuerpo { flex: 1; padding: 24px 26px 0; }
+#vale-tipo { font-size: 17px; color: var(--suave); }
+#vale-titulo { margin-top: 4px; font-size: clamp(28px, 8.6vw, 36px); line-height: 1.06; letter-spacing: -.03em; font-weight: 700; text-wrap: balance; }
+#vale-texto { margin-top: 12px; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+#vale-fecha { margin: 0 26px; padding: 15px 0 20px; border-top: 2px dashed var(--pildora); font-size: 15px; color: var(--suave); }
+
+.acciones { width: min(100%, 330px); display: grid; gap: 10px; }
+#nota { min-height: 40px; display: grid; place-content: end center; text-align: center; font-size: 14px; line-height: 1.4; color: var(--suave); }
+.boton { min-height: 52px; border-radius: 26px; font-size: 17px; font-weight: 600; background: var(--pildora); }
+.boton.principal { background: #0071e3; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
