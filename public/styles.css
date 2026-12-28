@@ -98,3 +98,13 @@ body:has(dialog[open]) { overflow: hidden; }
 .boton.principal { background: #0071e3; color: #fff; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+/* Pantallas pequeñas: más sitio para los textos largos */
+@media (max-width: 350px), (max-height: 640px) {
+  .franja { height: 13%; }
+  .cuerpo { padding: 16px 20px 0; }
+  #vale-tipo, #vale-texto { font-size: 15px; }
+  #vale-titulo { font-size: 25px; }
+  #vale-texto { margin-top: 8px; line-height: 1.35; }
+  #vale-fecha { margin: 0 20px; padding: 10px 0 14px; }
+}
