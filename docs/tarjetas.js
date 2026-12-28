@@ -4,7 +4,7 @@
 export const BLOQUEAR_POR_FECHA = true;
 
 // Vídeo de la bienvenida: el nombre del archivo dentro de docs/, por ejemplo 'video.mp4'. Vacío = sin vídeo.
-export const VIDEO = '';
+export const VIDEO = 'video.mp4';
 
 // Cuántas veces se puede cambiar una tarjeta por otra de la lista COMODINES.
 export const COMODINES_DISPONIBLES = 3;

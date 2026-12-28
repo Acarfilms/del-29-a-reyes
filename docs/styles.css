@@ -30,7 +30,7 @@ header p { margin-top: 8px; font-size: 19px; color: var(--suave); }
 #bienvenida { min-height: 100dvh; display: flex; flex-direction: column; gap: 24px; padding-left: 24px; padding-right: 24px; }
 #papeles { display: grid; grid-template-columns: repeat(9, 1fr); height: 96px; border-radius: 24px; overflow: hidden; }
 #video, #hueco-video { width: 100%; border-radius: 24px; background: var(--pildora); }
-#video { max-height: 72dvh; background: #000; }
+#video { width: min(100%, 40dvh); aspect-ratio: 9 / 16; object-fit: cover; align-self: center; flex: none; background: #000; }
 #hueco-video { height: 200px; display: grid; place-items: center; color: var(--suave); }
 .carta-texto { font-size: 20px; line-height: 1.42; }
 .carta-texto p + p { margin-top: 14px; }

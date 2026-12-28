@@ -174,7 +174,10 @@ $('#papeles').append(...TARJETAS.map((t) => {
   i.style.background = `${papel(t)} center, ${t.fondo}`;
   return i;
 }));
-if (VIDEO) $('#video').src = VIDEO;
+if (VIDEO) {
+  $('#video').poster = VIDEO.replace(/\.\w+$/, '.jpg'); // portada con el mismo nombre
+  $('#video').src = VIDEO;
+}
 $('#video').hidden = !VIDEO;
 $('#hueco-video').hidden = Boolean(VIDEO) || !PRUEBA;
 $('#empezar').addEventListener('click', () => {
