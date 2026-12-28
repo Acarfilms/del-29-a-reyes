@@ -19,7 +19,7 @@ export const TARJETAS = [
   { fecha: '2027-01-01', papel: 'ondas', fondo: '#bcd9e8', tinta: '#1d4e6b',
     titulo: 'Sofá, manta y peli', texto: 'Eliges tú la película y yo no protesto.' },
   { fecha: '2027-01-02', papel: 'cuadros', fondo: '#1f5a43', tinta: '#cfe8d5',
-    titulo: 'Una cena hecha por mí', texto: 'Dime qué te apetece. Cocino, pongo la mesa y friego.' },
+    titulo: 'La cena que tú quieras', texto: 'Hecha por mí o lo que te apetezca cenar. Da igual el importe.' },
   { fecha: '2027-01-03', papel: 'aros', fondo: '#f3b8b5', tinta: '#8c1f3a',
     titulo: 'Un plan sorpresa', texto: 'Solo tienes que saber a qué hora salimos.' },
   { fecha: '2027-01-04', papel: 'copos', fondo: '#2c5fa8', tinta: '#e3eefb',
